@@ -151,30 +151,30 @@ const ResumePreview = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center">
             <button
               onClick={() => navigate('/dashboard')}
-              className="flex items-center text-gray-600 hover:text-gray-900 mr-6"
+              className="flex items-center text-gray-300 hover:text-white mr-6 transition-colors duration-300 glass-hover glass"
             >
               <ArrowLeft className="h-5 w-5 mr-2" />
               Back to Dashboard
             </button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">{resumeData.title}</h1>
-              <p className="text-gray-600 mt-1">View and download your resume</p>
+              <h1 className="text-3xl font-bold gradient-text">{resumeData.title}</h1>
+              <p className="text-gray-400 mt-1">View and download your resume</p>
             </div>
           </div>
           <div className="flex items-center space-x-3">
             <select
               value={template}
               onChange={(e) => setTemplate(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              className="px-4 py-2 glass-dark backdrop-blur-xl border border-white/20 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-white"
             >
-              <option value="classic">Classic Template</option>
-              <option value="modern">Modern Template</option>
+              <option value="classic" className="bg-gray-800 text-white">Classic Template</option>
+              <option value="modern" className="bg-gray-800 text-white">Modern Template</option>
             </select>
             <Button variant="outline" size="lg" onClick={handlePrint}>
               <Printer className="h-5 w-5 mr-2" />
@@ -187,8 +187,8 @@ const ResumePreview = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div id="resume-content">
+        <div className="glass-dark backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass p-8">
+          <div id="resume-content" className="bg-white dark:bg-gray-900 rounded-xl shadow-2xl p-12 max-w-[210mm] mx-auto">
             <ResumePreviewComponent data={resumeData} template={template} />
           </div>
         </div>

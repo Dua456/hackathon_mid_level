@@ -1,12 +1,14 @@
 import React from 'react';
 
-const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, required = false, className = '', icon: Icon, ...props }) => {
+const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, required = false, className = '', icon: Icon, helperText, ...props }) => {
+  const inputBaseClasses = "w-full px-4 py-3 glass-dark backdrop-blur-xl border border-white/20 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-300 placeholder-gray-400 text-white disabled:bg-gray-800 disabled:cursor-not-allowed";
+
   if (Icon) {
     return (
-      <div className="form-group">
+      <div className="space-y-2">
         {label && (
-          <label htmlFor={id} className="form-label">
-            {label} {required && <span className="text-red-600">*</span>}
+          <label htmlFor={id} className="block text-sm font-medium text-gray-300">
+            {label} {required && <span className="text-red-400">*</span>}
           </label>
         )}
         <div className="relative">
@@ -20,19 +22,20 @@ const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, 
             value={value}
             onChange={onChange}
             required={required}
-            className={`input-field pl-10 ${error ? 'error' : ''} ${className}`}
+            className={`${inputBaseClasses} pl-10 ${error ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : ''} ${className}`}
             {...props}
           />
         </div>
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="text-sm text-red-400">{error}</p>}
+        {helperText && !error && <p className="text-sm text-gray-500">{helperText}</p>}
       </div>
     );
   } else {
     return (
-      <div className="form-group">
+      <div className="space-y-2">
         {label && (
-          <label htmlFor={id} className="form-label">
-            {label} {required && <span className="text-red-600">*</span>}
+          <label htmlFor={id} className="block text-sm font-medium text-gray-300">
+            {label} {required && <span className="text-red-400">*</span>}
           </label>
         )}
         <input
@@ -42,10 +45,11 @@ const Input = ({ label, id, type = 'text', placeholder, value, onChange, error, 
           value={value}
           onChange={onChange}
           required={required}
-          className={`input-field ${error ? 'error' : ''} ${className}`}
+          className={`${inputBaseClasses} ${error ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : ''} ${className}`}
           {...props}
         />
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="text-sm text-red-400">{error}</p>}
+        {helperText && !error && <p className="text-sm text-gray-500">{helperText}</p>}
       </div>
     );
   }

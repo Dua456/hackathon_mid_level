@@ -1,51 +1,59 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
-const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
+const Modal = ({ isOpen, onClose, title, children, size = 'md', showCloseButton = true, backdropDismiss = true }) => {
   const sizeClasses = {
-    sm: 'max-w-md',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl'
+    sm: 'max-w-sm',
+    md: 'max-w-md',
+    lg: 'max-w-lg',
+    xl: 'max-w-xl',
+    '2xl': 'max-w-2xl',
+    '3xl': 'max-w-3xl',
+    '4xl': 'max-w-4xl',
+    '5xl': 'max-w-5xl',
+    full: 'max-w-full'
   };
 
   if (!isOpen) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
-      onClick={onClose}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-xl"
+      onClick={backdropDismiss ? onClose : undefined}
     >
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        className={`bg-white rounded-xl shadow-xl w-full ${sizeClasses[size]} max-h-[90vh] overflow-y-auto`}
+      <div
+        className={`glass-dark backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass w-full ${sizeClasses[size]} max-h-[90vh] overflow-hidden flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
-        {(title || onClose) && (
-          <div className="flex items-center justify-between p-6 border-b border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-            {onClose && (
+        {(title || (onClose && showCloseButton)) && (
+          <div className="flex items-center justify-between p-6 border-b border-white/10 rounded-t-2xl">
+            {title && <h3 className="text-lg font-semibold text-gray-200">{title}</h3>}
+            {onClose && showCloseButton && (
               <button
                 onClick={onClose}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="p-1.5 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors duration-300 glass-hover glass"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             )}
           </div>
         )}
-        <div className="p-6">
+        <div className="flex-1 overflow-y-auto p-6 text-gray-300">
           {children}
         </div>
-      </motion.div>
-    </motion.div>
+        {onClose && !showCloseButton && (
+          <div className="p-4 border-t border-white/10">
+            <button
+              onClick={onClose}
+              className="w-full py-2.5 px-4 glass backdrop-blur-lg border border-white/20 text-gray-300 hover:bg-white/10 rounded-lg font-medium transition-colors duration-300 glass-hover"
+            >
+              Close
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

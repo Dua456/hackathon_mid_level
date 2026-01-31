@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card } from '../ui/Card';
+import Card from '../ui/Card';
 
 const TemplateSelector = ({ selectedTemplate, onSelectTemplate }) => {
   const templates = [
@@ -35,28 +35,43 @@ const TemplateSelector = ({ selectedTemplate, onSelectTemplate }) => {
 
   return (
     <div className="mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Choose Template</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <h3 className="text-lg font-semibold gradient-text mb-6">Choose Template</h3>
+      <div className="flex space-x-4 overflow-x-auto pb-4 no-scrollbar">
         {templates.map((template) => (
-          <Card
+          <div
             key={template.id}
-            className={`cursor-pointer transition-all ${
+            className={`flex-shrink-0 w-80 cursor-pointer transition-all duration-300 transform hover:scale-105 ${
               selectedTemplate === template.id
-                ? 'ring-2 ring-primary-500 bg-primary-50'
-                : 'hover:shadow-md'
+                ? 'ring-2 ring-indigo-500'
+                : ''
             }`}
             onClick={() => onSelectTemplate(template.id)}
           >
-            <div className="flex items-center justify-between">
-              <div>
-                <h4 className="font-medium text-gray-900">{template.name}</h4>
-                <p className="text-sm text-gray-600 mt-1">{template.description}</p>
+            <div className={`glass-dark backdrop-blur-xl border rounded-2xl p-6 transition-all duration-300 ${
+              selectedTemplate === template.id
+                ? 'border-indigo-500 bg-indigo-500/10'
+                : 'border-white/10 hover:border-white/20'
+            }`}>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h4 className="font-semibold text-gray-200 text-lg">{template.name}</h4>
+                  <p className="text-sm text-gray-400 mt-1">{template.description}</p>
+                </div>
               </div>
-              <div className="flex-1 flex justify-end">
+              <div className="flex justify-center">
                 {template.preview}
               </div>
+              {selectedTemplate === template.id && (
+                <div className="mt-4 flex justify-center">
+                  <div className="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                </div>
+              )}
             </div>
-          </Card>
+          </div>
         ))}
       </div>
     </div>

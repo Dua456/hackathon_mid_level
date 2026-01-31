@@ -69,13 +69,13 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
 
   const renderTextarea = (item, index, field, label, placeholder = '') => (
     <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
+      <label className="block text-sm font-medium text-gray-300 mb-2">{label}</label>
       <textarea
         value={item[field]}
         onChange={(e) => handleInputChange(index, field, e.target.value)}
         placeholder={placeholder}
         rows={3}
-        className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors resize-none"
+        className="w-full px-4 py-3 glass-dark backdrop-blur-xl border border-white/20 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200/20 transition-colors resize-none text-white"
       />
     </div>
   );
@@ -84,12 +84,12 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
     switch (section) {
       case 'experience':
         return (
-          <div key={index} className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+          <div key={index} className="glass-dark backdrop-blur-xl border border-white/10 rounded-2xl p-4 mb-4 cursor-grab active:cursor-grabbing hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
             <div className="flex justify-between items-center mb-3">
-              <h4 className="font-medium text-gray-900">Experience #{index + 1}</h4>
+              <h4 className="font-medium text-gray-200">Experience #{index + 1}</h4>
               <button
                 onClick={() => handleRemoveItem(index)}
-                className="text-red-600 hover:text-red-800 p-1"
+                className="text-red-400 hover:text-red-300 p-1 transition-colors duration-300 glass-hover glass"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -105,12 +105,12 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
         );
       case 'education':
         return (
-          <div key={index} className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+          <div key={index} className="glass-dark backdrop-blur-xl border border-white/10 rounded-2xl p-4 mb-4 cursor-grab active:cursor-grabbing hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
             <div className="flex justify-between items-center mb-3">
-              <h4 className="font-medium text-gray-900">Education #{index + 1}</h4>
+              <h4 className="font-medium text-gray-200">Education #{index + 1}</h4>
               <button
                 onClick={() => handleRemoveItem(index)}
-                className="text-red-600 hover:text-red-800 p-1"
+                className="text-red-400 hover:text-red-300 p-1 transition-colors duration-300 glass-hover glass"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -127,12 +127,12 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
         );
       case 'projects':
         return (
-          <div key={index} className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+          <div key={index} className="glass-dark backdrop-blur-xl border border-white/10 rounded-2xl p-4 mb-4 cursor-grab active:cursor-grabbing hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
             <div className="flex justify-between items-center mb-3">
-              <h4 className="font-medium text-gray-900">Project #{index + 1}</h4>
+              <h4 className="font-medium text-gray-200">Project #{index + 1}</h4>
               <button
                 onClick={() => handleRemoveItem(index)}
-                className="text-red-600 hover:text-red-800 p-1"
+                className="text-red-400 hover:text-red-300 p-1 transition-colors duration-300 glass-hover glass"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -155,13 +155,13 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
     <div className="mb-6">
       <button
         onClick={() => setExpanded(!expanded)}
-        className="flex items-center justify-between w-full p-4 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors"
+        className="flex items-center justify-between w-full p-4 glass-dark backdrop-blur-xl border border-white/10 rounded-2xl hover:bg-white/5 transition-all duration-300 transform hover:scale-105"
       >
         <div className="flex items-center">
-          {Icon && <Icon className="h-5 w-5 mr-3 text-primary-600" />}
-          <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+          {Icon && <Icon className="h-5 w-5 mr-3 text-indigo-400" />}
+          <h3 className="text-lg font-semibold text-gray-200">{title}</h3>
         </div>
-        <span className="text-sm text-gray-500">
+        <span className="text-sm text-gray-400">
           {data.length} {data.length === 1 ? 'item' : 'items'}
         </span>
       </button>
@@ -171,7 +171,7 @@ const EditSection = ({ section, data, onDataChange, title, icon: Icon }) => {
           {data.map(renderItem)}
           <button
             onClick={handleAddItem}
-            className="flex items-center px-4 py-2 text-primary-600 hover:text-primary-700 border border-dashed border-gray-300 rounded-lg hover:border-primary-300 transition-colors"
+            className="flex items-center px-4 py-2 text-indigo-400 hover:text-indigo-300 border border-dashed border-white/30 rounded-xl hover:border-indigo-300 transition-colors duration-300 glass-hover glass"
           >
             <Plus className="h-4 w-4 mr-2" />
             Add {title.replace('s', '')}

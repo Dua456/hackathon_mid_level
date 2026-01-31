@@ -20,15 +20,15 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-40">
+    <nav className="glass-dark backdrop-blur-lg bg-white/10 dark:bg-black/20 border-b border-white/10 sticky top-0 z-40 shadow-glass">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <Link to="/dashboard" className="flex-shrink-0 flex items-center">
-              <div className="h-8 w-8 rounded-lg bg-primary-600 flex items-center justify-center">
+            <Link to="/dashboard" className="flex-shrink-0 flex items-center group">
+              <div className="h-8 w-8 rounded-lg gradient-bg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                 <span className="text-white font-bold text-sm">RB</span>
               </div>
-              <span className="ml-2 text-xl font-bold text-gray-900 dark:text-white">ResumeBuilder</span>
+              <span className="ml-2 text-xl font-bold gradient-text group-hover:scale-105 transition-transform duration-300">ResumeBuilder</span>
             </Link>
           </div>
 
@@ -37,13 +37,13 @@ const Navbar = () => {
               <>
                 <button
                   onClick={toggleDarkMode}
-                  className="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  className="p-2 rounded-lg text-gray-300 hover:bg-white/10 transition-all duration-300 glass-hover glass"
                 >
                   {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                 </button>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                  className="flex items-center px-4 py-2 text-sm font-medium text-gray-300 hover:bg-white/10 rounded-lg transition-all duration-300 glass-hover glass"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
                   Logout
@@ -55,7 +55,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg text-gray-300 hover:bg-white/10 transition-all duration-300 glass-hover glass"
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -65,20 +65,20 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-700">
+        <div className="md:hidden border-t border-white/10 glass-dark backdrop-blur-lg">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {currentUser && (
               <>
                 <button
                   onClick={toggleDarkMode}
-                  className="w-full flex items-center px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                  className="w-full flex items-center px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/10 rounded-lg transition-all duration-300 glass-hover glass"
                 >
                   {darkMode ? <Sun className="h-5 w-5 mr-2" /> : <Moon className="h-5 w-5 mr-2" />}
                   {darkMode ? 'Light Mode' : 'Dark Mode'}
                 </button>
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                  className="w-full flex items-center px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/10 rounded-lg transition-all duration-300 glass-hover glass"
                 >
                   <LogOut className="h-5 w-5 mr-2" />
                   Logout
