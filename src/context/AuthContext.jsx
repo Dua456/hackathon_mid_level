@@ -7,6 +7,8 @@ import {
   onAuthStateChanged
 } from 'firebase/auth';
 import { auth, googleProvider, githubProvider } from '../firebase';
+import { db } from '../services/firestore';
+import { doc, setDoc } from 'firebase/firestore';
 
 const AuthContext = createContext();
 
@@ -20,7 +22,14 @@ export function AuthProvider({ children }) {
 
   // Sign up with email and password
   function signup(email, password) {
-    return createUserWithEmailAndPassword(auth, email, password);
+    return createUserWithEmailAndPassword(auth, email, password).then(async (userCredential) => {
+      // Create user profile in Firestore
+      await setDoc(doc(db, 'users', userCredential.user.uid), {
+        email: userCredential.user.email,
+        createdAt: new Date().toISOString()
+      });
+      return userCredential;
+    });
   }
 
   // Login with email and password

@@ -1,23 +1,32 @@
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Container } from 'react-bootstrap';
+import { Toaster } from 'react-hot-toast';
+import Navbar from './components/layout/Navbar';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
+import CreateResume from './pages/CreateResume';
+import ResumePreview from './pages/ResumePreview';
 import { useAuth, AuthProvider } from './context/AuthContext';
 
 function App() {
   return (
     <Router>
       <AuthProvider>
-        <Container fluid className="p-0">
-          <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          </Routes>
-        </Container>
+        <div className="min-h-screen bg-gray-50">
+          <Navbar />
+          <div className="pb-8">
+            <Routes>
+              <Route path="/" element={<Navigate to="/dashboard" />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+              <Route path="/create-resume" element={<ProtectedRoute><CreateResume /></ProtectedRoute>} />
+              <Route path="/resume/:id" element={<ProtectedRoute><ResumePreview /></ProtectedRoute>} />
+            </Routes>
+          </div>
+          <Toaster position="top-right" />
+        </div>
       </AuthProvider>
     </Router>
   );
@@ -29,10 +38,8 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center min-vh-100">
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
