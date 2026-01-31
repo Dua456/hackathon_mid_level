@@ -2,13 +2,13 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, GithubAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBm018R_zEsGU5_btM6xK9eNYXGBjbswzM",
-  authDomain: "hackathon-3ce42.firebaseapp.com",
-  projectId: "hackathon-3ce42",
-  storageBucket: "hackathon-3ce42.firebasestorage.app",
-  messagingSenderId: "223049640838",
-  appId: "1:223049640838:web:6a6c5072c0ef3269e41a07",
-  measurementId: "G-ETXMJTSQK5"
+  apiKey: "AIzaSyBtB_Dxa8TlNoRMFAmXZnTxwPtveF0hqa4",
+  authDomain: "hackathon-mid-8ff05.firebaseapp.com",
+  projectId: "hackathon-mid-8ff05",
+  storageBucket: "hackathon-mid-8ff05.firebasestorage.app",
+  messagingSenderId: "964549793701",
+  appId: "1:964549793701:web:587965a292aee46899ba4c",
+  measurementId: "G-B3TDRSQWZR"
 };
 
 // Initialize Firebase
